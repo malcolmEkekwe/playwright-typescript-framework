@@ -22,6 +22,13 @@ Risk priorities are based on the business rules of the controlled e-commerce app
 3. Accessibility: axe rules tagged WCAG 2.0 and 2.1 level A/AA, attached per run.
 4. Responsive: mobile viewport emulation and an overflow check.
 
+## Test design and entry criteria
+
+- Requirement IDs, risk level, preconditions, controlled test data and expected outcomes are defined before execution.
+- Independent expected results are derived from the business rules rather than from application calculation helpers.
+- Test design includes equivalence partitions, boundary values, decision tables, state transitions and error guessing; see the [manual test design specifications](manual-test-design.md).
+- Entry criteria: reachable fixture, seeded catalogue, known credentials, isolated test contexts and pinned dependencies.
+
 ## Execution policy
 
 - Pull request and push: strict type checks, lint, formatting, API and browser matrix.
@@ -39,7 +46,16 @@ Risk priorities are based on the business rules of the controlled e-commerce app
 
 ## Defect triage workflow
 
-Verify environment and fixture, reproduce, classify as product/test/infrastructure, attach evidence, assess business impact and likelihood, assign ownership, retest fix and run the affected regression scope.
+Verify environment and fixture, reproduce, classify as product/test/infrastructure, capture exact expected and actual results, attach evidence, assess business impact and likelihood, assign ownership, retest fix and run the affected regression scope.
+
+| Severity | Meaning                                                                        |
+| -------- | ------------------------------------------------------------------------------ |
+| Critical | Core purchase unavailable, material financial error or protected-data exposure |
+| High     | Essential business rule or major customer workflow impaired                    |
+| Medium   | Function completes with material usability degradation                         |
+| Low      | Minor interaction inconsistency or cosmetic issue                              |
+
+Priority is evaluated separately according to business risk (P0 critical, P1 significant, P2 usability/minor). The [shipping-boundary negative control](seeded-defect.md) demonstrates a reproducible defect report and verified regression detection.
 
 ## Test environment
 

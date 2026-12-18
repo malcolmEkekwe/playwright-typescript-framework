@@ -13,4 +13,8 @@
 | R09         | A11Y-01, A11Y-02                                   | Automated accessibility rule evaluation               |
 | R10         | RESP-01                                            | Responsive layout + interaction                       |
 
-This matrix maps requirements to scenarios, not line or branch coverage. No percent coverage is asserted.
+## Review and execution evidence
+
+Each of the ten requirement IDs maps to at least one executable scenario. The [manual test design specifications](manual-test-design.md) record critical customer workflows, preconditions and independent expected outcomes, alongside corresponding automated test IDs.
+
+The [hosted CI execution](https://github.com/malcolmEkekwe/playwright-typescript-framework/actions/runs/50222242508) passed all 55 executions across API, desktop browser and mobile projects. Requirement-to-scenario traceability documents coverage of specified business rules; it is distinct from code/branch coverage.

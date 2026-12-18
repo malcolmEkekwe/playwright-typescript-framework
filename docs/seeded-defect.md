@@ -1,28 +1,44 @@
-# Demonstration defect: shipping fee at the inclusive threshold
+# NS-001 — Shipping fee at the inclusive threshold
 
-| Field           | Detail                                                                       |
-| --------------- | ---------------------------------------------------------------------------- |
-| Identifier      | NS-001                                                                       |
-| Classification  | Intentional negative control, not a discovered production incident           |
-| Severity        | Major (theoretical incorrect charge at checkout)                             |
-| Priority        | P0 pricing risk in the sandbox                                               |
-| Environment     | Local Northstar sandbox, isolated test session                               |
-| Requirement     | R04                                                                          |
-| Regression test | API-09                                                                       |
-| Status          | Correct normal implementation; opt-in defect used to verify test sensitivity |
+| Field              | Detail                                                                                  |
+| ------------------ | --------------------------------------------------------------------------------------- |
+| Identifier         | NS-001                                                                                  |
+| Classification     | Intentional negative control                                                            |
+| Requirement / test | R04 / API-09                                                                            |
+| Severity           | High — incorrect checkout charge                                                        |
+| Priority           | P0 — financial correctness                                                              |
+| Environment        | Northstar controlled test service; isolated session; shipping-boundary mutation enabled |
+| Status             | Detection verified; normal baseline passes                                              |
 
-## Reproduction
+## Preconditions and test data
 
-1. From the repository root run `npm ci`.
+- Synthetic shopper session.
+- Transit Backpack: $75; Trail Bottle: $25.
+- No promotion applied.
+- Shipping is free for a subtotal greater than or equal to $100.
+
+## Steps to reproduce
+
+1. From the repository root, run `npm ci`.
 2. Run `npm run verify:defect`.
-3. The script starts the sandbox with `DEMO_DEFECT=shipping-boundary`.
-4. Sign in through the API and add one Transit Backpack ($75) and one Trail Bottle ($25).
-5. Evaluate the returned shipping and order total.
+3. The verification config starts the controlled service with `DEMO_DEFECT=shipping-boundary`.
+4. API-09 authenticates and adds one Transit Backpack and one Trail Bottle.
+5. Observe the assertion on the shipping amount at the exact threshold.
 
-**Expected:** Shipping is $0, total is $100.
+## Expected vs actual
 
-**Seeded actual:** Shipping is $6 because the mutation changes the inclusive comparison to a strict greater-than comparison. The test fails on the shipping assertion.
+| Field     | Expected baseline           | Observed seeded behavior              |
+| --------- | --------------------------- | ------------------------------------- |
+| Subtotal  | $100                        | $100                                  |
+| Shipping  | $0 (0 cents)                | $6 (600 cents)                        |
+| Assertion | Matches inclusive threshold | Fails with received 600 vs expected 0 |
 
-**Impact:** Users at precisely the free-shipping threshold would be overcharged.
+**Impact:** Customers purchasing exactly $100 of eligible goods would be charged a shipping fee incorrectly. Financial accuracy warrants P0 priority.
 
-**Verification:** The verifier succeeds only if the targeted test alone fails with the expected shipping assertion. It records that real result in `evidence/seeded-defect.json`. The normal suite runs without the mutation enabled.
+**Cause:** The deliberately enabled mutation changes the threshold comparison from greater-than-or-equal to strict greater-than.
+
+**Evidence:** [Captured negative-control assertion](../evidence/seeded-defect.json); [hosted CI run](https://github.com/malcolmEkekwe/playwright-typescript-framework/actions/runs/50222242508).
+
+## Regression acceptance and verification
+
+The normal implementation uses the inclusive threshold; API-09 passed in the hosted API suite. The separate negative-control job succeeded only by detecting the named assertion failure with expected 0 cents and received 600 cents. Failure for an unrelated reason does not satisfy the negative-control verifier.

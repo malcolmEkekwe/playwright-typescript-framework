@@ -127,6 +127,8 @@ The framework contains **28 unique test scenarios**. The hosted matrix executes 
 - [Requirements and business rules](docs/requirements.md)
 - [Risk-based test strategy and release criteria](docs/test-strategy.md)
 - [Requirements-to-test traceability](docs/traceability.md)
+- [Manual test design and automation traceability](docs/manual-test-design.md)
+- [Companion manual QA case study](https://github.com/malcolmEkekwe/manual-qa-testing-portfolio) — 21 documented scenarios, exploratory charters, execution records and findings.
 - [Seeded defect report](docs/seeded-defect.md)
 - [Framework design walkthrough](docs/walkthrough.md)
 
