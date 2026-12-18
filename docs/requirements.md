@@ -24,4 +24,4 @@ The sandbox's specification is the test oracle. All products, identities, addres
 | lamp   | Desk Light       |     $42.00 |     3 |
 | case   | Travel Case      |     $18.00 |     0 |
 
-Stock is a per-order limit in this fixture, not shared live inventory. Actual payment processing, network faults, password recovery, multi-account identities and real address validation are out of scope.
+The controlled product catalogue defines a per-order stock limit. Checkout creates a simulated order linked to the originating customer session.

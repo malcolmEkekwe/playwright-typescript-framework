@@ -6,7 +6,11 @@ A reproducible, risk-based test automation project for a controlled e-commerce s
 
 **TypeScript · Playwright · API contracts · Accessibility · CI/CD**
 
-> Northstar Supply is an original, local demonstration application. It is not a live retailer, a client project, or a payment processor.
+[![Quality checks](https://github.com/malcolmEkekwe/playwright-typescript-framework/actions/workflows/quality.yml/badge.svg)](https://github.com/malcolmEkekwe/playwright-typescript-framework/actions/workflows/quality.yml)
+
+**55/55 hosted test executions passed · 7/7 CI jobs passed · 84/84 repeated executions passed**
+
+Northstar Supply is an original controlled e-commerce test application with deterministic product data and isolated customer sessions.
 
 ![Northstar Supply demonstration storefront](evidence/storefront.png)
 
@@ -96,41 +100,42 @@ scripts/                Evidence generation and mutation verification
 - Retries are intentionally disabled to make instability visible. Failure traces, screenshots and video are retained.
 - The CI matrix is independent per engine so failures are attributable. Published reports can be downloaded as artifacts.
 
-## Documentation and evidence
+## Verification and evidence
 
-### Local verification — 18 December 2026
+### GitHub Actions results
 
-| Check                           | Result                                                            |
-| ------------------------------- | ----------------------------------------------------------------- |
-| TypeScript strict type checking | Pass                                                              |
-| ESLint + Prettier               | Pass                                                              |
-| API                             | 15/15 passed                                                      |
-| Chromium desktop                | 13/13 passed                                                      |
-| Firefox desktop                 | 13/13 passed                                                      |
-| Emulated mobile Chromium        | 1/1 passed                                                        |
-| Intentional defect detection    | Verified                                                          |
-| WebKit                          | Not verified locally (missing system libraries; configured in CI) |
+| Check                                | Result           |
+| ------------------------------------ | ---------------- |
+| TypeScript strict type checking      | Passed           |
+| ESLint + Prettier                    | Passed           |
+| API                                  | 15/15 passed     |
+| Chromium desktop                     | 13/13 passed     |
+| Firefox desktop                      | 13/13 passed     |
+| WebKit desktop                       | 13/13 passed     |
+| Emulated mobile Chromium             | 1/1 passed       |
+| **Hosted test executions**           | **55/55 passed** |
+| **CI jobs**                          | **7/7 passed**   |
+| Intentional defect detection         | Verified         |
+| Repeated API and Chromium executions | 84/84 passed     |
 
-![Playwright HTML report from the verified execution](evidence/report-preview.png)
+The framework contains **28 unique test scenarios**. The hosted matrix executes the browser scenarios across Chromium, Firefox and WebKit, and includes API and mobile projects. Three repeated API and Chromium runs completed without retries.
 
-The verified run used Playwright 1.66.1, an alternate local Chromium 158 build (the normal Chromium download was unavailable), and Playwright-managed Firefox. It contains 28 unique scenarios and 42 executions across the four available projects. The shipped default configuration uses Playwright-managed browsers. No GitHub-hosted result is claimed.
+**[View the verified GitHub Actions run](https://github.com/malcolmEkekwe/playwright-typescript-framework/actions/runs/50222242508)**
+
+### Technical documentation
 
 - [Requirements and business rules](docs/requirements.md)
 - [Risk-based test strategy and release criteria](docs/test-strategy.md)
 - [Requirements-to-test traceability](docs/traceability.md)
 - [Seeded defect report](docs/seeded-defect.md)
-- [Verified execution summary](evidence/verified-run.json)
+- [Framework design walkthrough](docs/walkthrough.md)
+
+### Execution artifacts
+
+- [Local execution summary](evidence/verified-run.json)
 - [Raw JSON test results](evidence/results.json) and [JUnit XML](evidence/junit.xml)
 - [Three-run reliability evidence](evidence/repeat-run.json)
-- [Playwright HTML report](evidence/report/index.html) (open the extracted local report)
+- [Playwright HTML report](evidence/report/index.html) (open the downloaded report in a browser)
 - [Cart and pricing screenshot](evidence/cart.png)
-- [Framework walkthrough and practice tasks](docs/walkthrough.md)
 - [Seeded defect evidence](evidence/seeded-defect.json)
-
-The execution summary reflects the actual local run, not a claim that GitHub Actions has already executed. GitHub-hosted CI starts after this repository is pushed to GitHub.
-
-## Limitations and next steps
-
-This application intentionally uses one synthetic account, per-session carts and orders, fixed product stock, and in-memory state. It does not represent a production identity provider, inventory reservation system, database or payment integration. The order concurrency check is limited to one application process. Axe scans do not prove WCAG conformance or replace manual assistive-technology evaluation; authorization checks are not a complete security assessment.
-
-Future extensions: database-backed transaction tests, a production-like identity service, dedicated load testing and a combined release gate (separate portfolio projects).
+- [Hosted CI execution reports and artifacts](https://github.com/malcolmEkekwe/playwright-typescript-framework/actions/runs/50222242508)

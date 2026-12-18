@@ -1,36 +1,32 @@
-# Framework walkthrough
+# Framework design walkthrough
 
-This guide is for the portfolio owner to understand, demonstrate, and extend the repository. It is not a script claiming that the project is commercial employment.
+The Northstar Supply framework combines service-level checks, customer-facing browser journeys, contract validation and automated accessibility checks against a controlled e-commerce application.
 
-## Five-minute demonstration
+## Demonstrated workflows
 
-1. Start the demo, sign in, add the backpack and bottle, apply NORTH10, and explain the free-shipping threshold.
-2. Open `tests/ui/checkout.spec.ts`: show the customer-facing workflow and API verification of the persisted order.
-3. Open `tests/support/contracts.ts` and `tests/support/commerce-client.ts`: explain runtime schema validation versus TypeScript's compile-time guarantees.
-4. Open `tests/fixtures/commerce.fixture.ts`: show why API setup speeds the UI tests without sharing sessions.
-5. Run `npm run verify:defect` and explain the specific pricing assertion that catches the defect. Show the actual captured evidence and distinguish it from real product defects.
-6. Show the CI workflow, static checks, test strategy and traceability.
-7. State the sandbox and browser-validation limitations candidly.
+1. **Pricing and promotions:** sign in, add the backpack and bottle to a cart, apply NORTH10, and verify the free-shipping threshold.
+2. **Checkout:** `tests/ui/checkout.spec.ts` exercises the customer journey and verifies persisted order state through the API.
+3. **API contracts:** `tests/support/contracts.ts` and `tests/support/commerce-client.ts` combine strict TypeScript types with runtime response validation.
+4. **Session isolation:** `tests/fixtures/commerce.fixture.ts` uses independent browser contexts and API-based authentication for efficient setup.
+5. **Defect detection:** `npm run verify:defect` introduces a controlled shipping-boundary mutation and verifies the specific pricing assertion.
+6. **Release evidence:** the GitHub Actions matrix collects test reports and runs static checks alongside API and browser execution.
 
-## Design decisions to understand
+## Engineering decisions
 
-| Question                                         | Reasoning                                                                                                                                                |
-| ------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Why not test everything through a browser?       | API checks cover many rules faster and isolate failures; UI is reserved for customer journeys and presentation.                                          |
-| Why validate response schemas at runtime?        | TypeScript annotations do not validate network responses. Zod checks the actual payload.                                                                 |
-| Why API-based authentication for most UI tests?  | Avoid exercising sign-in repeatedly while maintaining a fresh, independent browser session for every test.                                               |
-| Why not reuse a global authenticated state file? | The sandbox stores the cart in a server session; shared session state could make tests race or leak data.                                                |
-| Why no retries?                                  | To observe instability instead of masking it. Investigate failures using the captured trace; retry policy is a project-specific decision.                |
-| Why independent expected prices?                 | Reusing production calculations would make the tests susceptible to reproducing the same defect.                                                         |
-| Does this prove security or WCAG compliance?     | No. It provides scoped authorization and automated accessibility evidence only.                                                                          |
-| How would this scale?                            | Add DB-backed fixture/cleanup strategies, reliable test-data APIs, service virtualization where appropriate, and targeted CI sharding based on duration. |
+| Design decision             | Engineering rationale                                                                 |
+| --------------------------- | ------------------------------------------------------------------------------------- |
+| Layered API and UI coverage | API checks isolate business rules; UI checks exercise observable customer journeys.   |
+| Runtime schema validation   | Zod verifies network payloads while TypeScript protects compile-time contracts.       |
+| API-authenticated fixtures  | Efficient setup with independent customer sessions per test.                          |
+| Test-scoped state           | Isolated cookie jars and browser contexts avoid cross-test state leakage.             |
+| Retries disabled            | Failures remain observable; traces, screenshots and videos support diagnosis.         |
+| Independent pricing oracles | Expected totals are calculated independently of application pricing helpers.          |
+| Scoped authorization checks | Anonymous requests and cross-session order access are tested against specified rules. |
+| Automated accessibility     | axe-core checks the configured WCAG A/AA rules on critical pages.                     |
+| Cross-browser matrix        | Independent Chromium, Firefox, WebKit and mobile jobs make failures attributable.     |
 
-## Practice before interviews
+## Verified execution
 
-- Add a negative API test that validates a malformed JSON response is rejected by the server.
-- Extend the coupon tests to prove a rejected replacement preserves an already-applied discount.
-- Add an explicit keyboard-only sign-in test.
-- Run a focused scenario inside the Playwright UI runner: `npx playwright test --ui`.
-- Introduce a different intentional mutation, write the smallest independent test that detects it, and then revert it.
+The hosted CI matrix completed all 55 test executions and all seven jobs successfully. The three-run reliability check completed 84 executions without retries. The intentional defect detector confirmed the expected failure for its seeded pricing mutation.
 
-Be prepared to explain the structure, modify a test live, and interpret a failed trace. Only represent this as a personal demonstration project, not professional experience or a production system.
+[View the GitHub Actions run](https://github.com/malcolmEkekwe/playwright-typescript-framework/actions/runs/50222242508).

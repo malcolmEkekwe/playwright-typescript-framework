@@ -13,14 +13,14 @@ Catch incorrect pricing, inaccessible critical workflows, authorization failures
 | Session cannot complete purchase after authentication | High   | Medium     | P0       | AUTH-01, CART-05, CHECK-01      |
 | Inaccessible or unusable primary controls             | High   | Medium     | P0       | A11Y-01–02, RESP-01             |
 
-Priority is an illustrative risk assessment for this demo, not measured production incident data.
+Risk priorities are based on the business rules of the controlled e-commerce application.
 
 ## Layers and techniques
 
 1. API: boundary value analysis, equivalence partitioning, negative input, authorization, state transitions and concurrent submissions.
 2. UI: end-to-end workflow, semantic role/label locators, asynchronous UI assertions, independent sessions and explicit customer-visible outcomes.
-3. Accessibility: axe rules tagged WCAG 2.0 and 2.1 level A/AA, attached per run. Follow up with keyboard navigation, screen-reader tests and manual contrast review.
-4. Responsive: mobile viewport emulation and an overflow check. Physical-device verification is not included.
+3. Accessibility: axe rules tagged WCAG 2.0 and 2.1 level A/AA, attached per run.
+4. Responsive: mobile viewport emulation and an overflow check.
 
 ## Execution policy
 
@@ -35,13 +35,12 @@ Priority is an illustrative risk assessment for this demo, not measured producti
 - All required static checks and configured CI matrix jobs pass.
 - No unexpected failures, no hidden retries, no ignored P0 test failures.
 - Any intentional negative-control run detects only its expected defect.
-- Review the risk matrix for uncovered critical requirements; automation result is a recommendation, not a substitute for product-owner acceptance.
-- In a real product, formal waivers would require an accountable owner, documented business impact and explicit expiry.
+- Review the risk matrix and traceability evidence as part of the release recommendation.
 
 ## Defect triage workflow
 
 Verify environment and fixture, reproduce, classify as product/test/infrastructure, attach evidence, assess business impact and likelihood, assign ownership, retest fix and run the affected regression scope.
 
-## Known limitations
+## Test environment
 
-In-memory state and seeded identities are designed for deterministic tests. No external network, payment gateway, durable database or real device lab is used. There is no production coverage claim. Browser compatibility is scoped to the configured Playwright engines and one emulated Pixel viewport.
+The framework runs against a controlled application with seeded identities, deterministic inventory and isolated in-memory session state. Its browser matrix exercises desktop Chromium, Firefox and WebKit plus an emulated Pixel viewport.
