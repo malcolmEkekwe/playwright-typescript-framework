@@ -1,0 +1,544 @@
+{
+  "source": "evidence/results.json",
+  "sourceSha256": "49e552c141877ef832da0218fe68c1898dd37ec440992cc937f4caf8bc0b0b85",
+  "generatedAt": "2026-12-18T03:50:09.278Z",
+  "node": "v24.24.0",
+  "browser": "Chromium 158.0.8127.0",
+  "runner": "1.66.1",
+  "stats": {
+    "startTime": "2026-12-18T03:49:37.558Z",
+    "duration": 12608.141,
+    "expected": 42,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  },
+  "projects": {
+    "api": {
+      "executions": 15,
+      "expected": 15,
+      "unexpected": 0
+    },
+    "chromium": {
+      "executions": 13,
+      "expected": 13,
+      "unexpected": 0
+    },
+    "firefox": {
+      "executions": 13,
+      "expected": 13,
+      "unexpected": 0
+    },
+    "mobile": {
+      "executions": 1,
+      "expected": 1,
+      "unexpected": 0
+    }
+  },
+  "caseExecutions": [
+    {
+      "id": "API-01",
+      "title": "API-01 catalogue matches product contract and seeded prices @smoke",
+      "project": "api",
+      "outcome": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 60
+        }
+      ]
+    },
+    {
+      "id": "API-02",
+      "title": "API-02 anonymous access to protected cart and checkout is rejected @smoke @critical",
+      "project": "api",
+      "outcome": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 59
+        }
+      ]
+    },
+    {
+      "id": "API-03",
+      "title": "API-03 rejects negative quantity without mutating cart @regression",
+      "project": "api",
+      "outcome": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 77
+        }
+      ]
+    },
+    {
+      "id": "API-04",
+      "title": "API-04 rejects fractional quantity without mutating cart @regression",
+      "project": "api",
+      "outcome": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 86
+        }
+      ]
+    },
+    {
+      "id": "API-05",
+      "title": "API-05 rejects quantity above stock without mutating cart @regression",
+      "project": "api",
+      "outcome": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 39
+        }
+      ]
+    },
+    {
+      "id": "API-06",
+      "title": "API-06 rejects string quantity without mutating cart @regression",
+      "project": "api",
+      "outcome": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 40
+        }
+      ]
+    },
+    {
+      "id": "API-07",
+      "title": "API-07 exact-stock quantity accepted; out-of-stock and unknown products rejected @regression",
+      "project": "api",
+      "outcome": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 35
+        }
+      ]
+    },
+    {
+      "id": "API-08",
+      "title": "API-08 charges shipping below $100 @regression @critical",
+      "project": "api",
+      "outcome": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 29
+        }
+      ]
+    },
+    {
+      "id": "API-09",
+      "title": "API-09 free shipping begins exactly at $100 @smoke @critical @mutation-target",
+      "project": "api",
+      "outcome": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 36
+        }
+      ]
+    },
+    {
+      "id": "API-10",
+      "title": "API-10 above threshold remains free even after promotion reduces net subtotal @regression",
+      "project": "api",
+      "outcome": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 55
+        }
+      ]
+    },
+    {
+      "id": "API-11",
+      "title": "API-11 client-supplied price cannot override server-authoritative checkout total @smoke @critical",
+      "project": "api",
+      "outcome": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 48
+        }
+      ]
+    },
+    {
+      "id": "API-12",
+      "title": "API-12 empty cart and repeated checkout cannot create duplicate order @smoke @critical",
+      "project": "api",
+      "outcome": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 53
+        }
+      ]
+    },
+    {
+      "id": "API-13",
+      "title": "API-13 incomplete shipping details do not consume cart @regression",
+      "project": "api",
+      "outcome": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 51
+        }
+      ]
+    },
+    {
+      "id": "API-14",
+      "title": "API-14 independent sessions cannot read each other’s carts or orders @smoke @critical",
+      "project": "api",
+      "outcome": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 79
+        }
+      ]
+    },
+    {
+      "id": "API-15",
+      "title": "API-15 simultaneous checkout requests produce one order only @regression @critical",
+      "project": "api",
+      "outcome": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 40
+        }
+      ]
+    },
+    {
+      "id": "A11Y-01",
+      "title": "A11Y-01 sign-in passes automated WCAG A/AA rules @regression @a11y",
+      "project": "chromium",
+      "outcome": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 1070
+        }
+      ]
+    },
+    {
+      "id": "A11Y-01",
+      "title": "A11Y-01 sign-in passes automated WCAG A/AA rules @regression @a11y",
+      "project": "firefox",
+      "outcome": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 2587
+        }
+      ]
+    },
+    {
+      "id": "A11Y-02",
+      "title": "A11Y-02 catalogue, cart and checkout pass automated WCAG A/AA rules @regression @a11y",
+      "project": "chromium",
+      "outcome": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 2339
+        }
+      ]
+    },
+    {
+      "id": "A11Y-02",
+      "title": "A11Y-02 catalogue, cart and checkout pass automated WCAG A/AA rules @regression @a11y",
+      "project": "firefox",
+      "outcome": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 4830
+        }
+      ]
+    },
+    {
+      "id": "AUTH-01",
+      "title": "AUTH-01 valid credentials open the catalogue @smoke @critical",
+      "project": "chromium",
+      "outcome": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 693
+        }
+      ]
+    },
+    {
+      "id": "AUTH-01",
+      "title": "AUTH-01 valid credentials open the catalogue @smoke @critical",
+      "project": "firefox",
+      "outcome": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 2105
+        }
+      ]
+    },
+    {
+      "id": "AUTH-02",
+      "title": "AUTH-02 invalid credentials show an error without authenticating @regression",
+      "project": "chromium",
+      "outcome": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 560
+        }
+      ]
+    },
+    {
+      "id": "AUTH-02",
+      "title": "AUTH-02 invalid credentials show an error without authenticating @regression",
+      "project": "firefox",
+      "outcome": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 2124
+        }
+      ]
+    },
+    {
+      "id": "AUTH-03",
+      "title": "AUTH-03 signing out invalidates the session @smoke @critical",
+      "project": "chromium",
+      "outcome": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 524
+        }
+      ]
+    },
+    {
+      "id": "AUTH-03",
+      "title": "AUTH-03 signing out invalidates the session @smoke @critical",
+      "project": "firefox",
+      "outcome": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 961
+        }
+      ]
+    },
+    {
+      "id": "CART-01",
+      "title": "CART-01 stock status prevents adding unavailable product @smoke",
+      "project": "chromium",
+      "outcome": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 322
+        }
+      ]
+    },
+    {
+      "id": "CART-01",
+      "title": "CART-01 stock status prevents adding unavailable product @smoke",
+      "project": "firefox",
+      "outcome": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 712
+        }
+      ]
+    },
+    {
+      "id": "CART-02",
+      "title": "CART-02 cart quantity changes recompute prices and removal empties cart @regression",
+      "project": "chromium",
+      "outcome": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 706
+        }
+      ]
+    },
+    {
+      "id": "CART-02",
+      "title": "CART-02 cart quantity changes recompute prices and removal empties cart @regression",
+      "project": "firefox",
+      "outcome": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 1115
+        }
+      ]
+    },
+    {
+      "id": "CART-03",
+      "title": "CART-03 valid promotion recalculates total at free-shipping boundary @smoke @critical",
+      "project": "chromium",
+      "outcome": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 704
+        }
+      ]
+    },
+    {
+      "id": "CART-03",
+      "title": "CART-03 valid promotion recalculates total at free-shipping boundary @smoke @critical",
+      "project": "firefox",
+      "outcome": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 1021
+        }
+      ]
+    },
+    {
+      "id": "CART-04",
+      "title": "CART-04 invalid promotion leaves totals unchanged @regression",
+      "project": "chromium",
+      "outcome": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 447
+        }
+      ]
+    },
+    {
+      "id": "CART-04",
+      "title": "CART-04 invalid promotion leaves totals unchanged @regression",
+      "project": "firefox",
+      "outcome": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 867
+        }
+      ]
+    },
+    {
+      "id": "CART-05",
+      "title": "CART-05 cart survives a page reload in the same session @regression",
+      "project": "chromium",
+      "outcome": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 483
+        }
+      ]
+    },
+    {
+      "id": "CART-05",
+      "title": "CART-05 cart survives a page reload in the same session @regression",
+      "project": "firefox",
+      "outcome": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 1171
+        }
+      ]
+    },
+    {
+      "id": "CHECK-01",
+      "title": "CHECK-01 checkout confirms order and persists authoritative totals @smoke @critical",
+      "project": "chromium",
+      "outcome": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 656
+        }
+      ]
+    },
+    {
+      "id": "CHECK-01",
+      "title": "CHECK-01 checkout confirms order and persists authoritative totals @smoke @critical",
+      "project": "firefox",
+      "outcome": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 1485
+        }
+      ]
+    },
+    {
+      "id": "CHECK-02",
+      "title": "CHECK-02 missing required shipping fields prevent checkout @regression",
+      "project": "chromium",
+      "outcome": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 677
+        }
+      ]
+    },
+    {
+      "id": "CHECK-02",
+      "title": "CHECK-02 missing required shipping fields prevent checkout @regression",
+      "project": "firefox",
+      "outcome": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 1421
+        }
+      ]
+    },
+    {
+      "id": "RESP-01",
+      "title": "RESP-01 catalogue and cart remain usable without horizontal overflow @regression @responsive",
+      "project": "chromium",
+      "outcome": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 406
+        }
+      ]
+    },
+    {
+      "id": "RESP-01",
+      "title": "RESP-01 catalogue and cart remain usable without horizontal overflow @regression @responsive",
+      "project": "firefox",
+      "outcome": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 748
+        }
+      ]
+    },
+    {
+      "id": "RESP-01",
+      "title": "RESP-01 catalogue and cart remain usable without horizontal overflow @regression @responsive",
+      "project": "mobile",
+      "outcome": "expected",
+      "attempts": [
+        {
+          "status": "passed",
+          "durationMs": 961
+        }
+      ]
+    }
+  ]
+}

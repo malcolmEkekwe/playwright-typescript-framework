@@ -1,0 +1,9 @@
+{
+  "generatedAt": "2026-12-18T03:50:55.074Z",
+  "type": "intentional negative control",
+  "test": "API-09 free shipping begins exactly at $100 @smoke @critical @mutation-target",
+  "expectedOutcome": "failed pricing assertion",
+  "observedOutcome": "failed",
+  "assertion": "Error: Shipping must be free at the $100 inclusive boundary\n\nexpect(received).toBe(expected) // Object.is equality\n\nExpected: 0\nReceived: 600",
+  "verification": "The test detected the seeded defect. The script itself exits successfully only on this specific failure."
+}

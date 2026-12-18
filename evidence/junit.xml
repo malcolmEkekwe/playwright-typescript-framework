@@ -1,0 +1,110 @@
+<testsuites id="" name="" tests="42" failures="0" skipped="0" errors="0" time="12.608141">
+<testsuite name="api/commerce.spec.ts" timestamp="2026-12-18T03:49:38.214Z" hostname="api" tests="15" failures="0" skipped="0" time="0.787" errors="0">
+<testcase name="API-01 catalogue matches product contract and seeded prices @smoke" classname="api/commerce.spec.ts" time="0.06">
+</testcase>
+<testcase name="API-02 anonymous access to protected cart and checkout is rejected @smoke @critical" classname="api/commerce.spec.ts" time="0.059">
+</testcase>
+<testcase name="API-03 rejects negative quantity without mutating cart @regression" classname="api/commerce.spec.ts" time="0.077">
+</testcase>
+<testcase name="API-04 rejects fractional quantity without mutating cart @regression" classname="api/commerce.spec.ts" time="0.086">
+</testcase>
+<testcase name="API-05 rejects quantity above stock without mutating cart @regression" classname="api/commerce.spec.ts" time="0.039">
+</testcase>
+<testcase name="API-06 rejects string quantity without mutating cart @regression" classname="api/commerce.spec.ts" time="0.04">
+</testcase>
+<testcase name="API-07 exact-stock quantity accepted; out-of-stock and unknown products rejected @regression" classname="api/commerce.spec.ts" time="0.035">
+</testcase>
+<testcase name="API-08 charges shipping below $100 @regression @critical" classname="api/commerce.spec.ts" time="0.029">
+</testcase>
+<testcase name="API-09 free shipping begins exactly at $100 @smoke @critical @mutation-target" classname="api/commerce.spec.ts" time="0.036">
+</testcase>
+<testcase name="API-10 above threshold remains free even after promotion reduces net subtotal @regression" classname="api/commerce.spec.ts" time="0.055">
+</testcase>
+<testcase name="API-11 client-supplied price cannot override server-authoritative checkout total @smoke @critical" classname="api/commerce.spec.ts" time="0.048">
+</testcase>
+<testcase name="API-12 empty cart and repeated checkout cannot create duplicate order @smoke @critical" classname="api/commerce.spec.ts" time="0.053">
+</testcase>
+<testcase name="API-13 incomplete shipping details do not consume cart @regression" classname="api/commerce.spec.ts" time="0.051">
+</testcase>
+<testcase name="API-14 independent sessions cannot read each other’s carts or orders @smoke @critical" classname="api/commerce.spec.ts" time="0.079">
+</testcase>
+<testcase name="API-15 simultaneous checkout requests produce one order only @regression @critical" classname="api/commerce.spec.ts" time="0.04">
+</testcase>
+</testsuite>
+<testsuite name="ui/accessibility.spec.ts" timestamp="2026-12-18T03:49:38.214Z" hostname="chromium" tests="2" failures="0" skipped="0" time="3.409" errors="0">
+<testcase name="A11Y-01 sign-in passes automated WCAG A/AA rules @regression @a11y" classname="ui/accessibility.spec.ts" time="1.07">
+</testcase>
+<testcase name="A11Y-02 catalogue, cart and checkout pass automated WCAG A/AA rules @regression @a11y" classname="ui/accessibility.spec.ts" time="2.339">
+</testcase>
+</testsuite>
+<testsuite name="ui/auth.spec.ts" timestamp="2026-12-18T03:49:38.214Z" hostname="chromium" tests="3" failures="0" skipped="0" time="1.777" errors="0">
+<testcase name="AUTH-01 valid credentials open the catalogue @smoke @critical" classname="ui/auth.spec.ts" time="0.693">
+</testcase>
+<testcase name="AUTH-02 invalid credentials show an error without authenticating @regression" classname="ui/auth.spec.ts" time="0.56">
+</testcase>
+<testcase name="AUTH-03 signing out invalidates the session @smoke @critical" classname="ui/auth.spec.ts" time="0.524">
+</testcase>
+</testsuite>
+<testsuite name="ui/cart.spec.ts" timestamp="2026-12-18T03:49:38.214Z" hostname="chromium" tests="5" failures="0" skipped="0" time="2.662" errors="0">
+<testcase name="CART-01 stock status prevents adding unavailable product @smoke" classname="ui/cart.spec.ts" time="0.322">
+</testcase>
+<testcase name="CART-02 cart quantity changes recompute prices and removal empties cart @regression" classname="ui/cart.spec.ts" time="0.706">
+</testcase>
+<testcase name="CART-03 valid promotion recalculates total at free-shipping boundary @smoke @critical" classname="ui/cart.spec.ts" time="0.704">
+</testcase>
+<testcase name="CART-04 invalid promotion leaves totals unchanged @regression" classname="ui/cart.spec.ts" time="0.447">
+</testcase>
+<testcase name="CART-05 cart survives a page reload in the same session @regression" classname="ui/cart.spec.ts" time="0.483">
+</testcase>
+</testsuite>
+<testsuite name="ui/checkout.spec.ts" timestamp="2026-12-18T03:49:38.214Z" hostname="chromium" tests="2" failures="0" skipped="0" time="1.333" errors="0">
+<testcase name="CHECK-01 checkout confirms order and persists authoritative totals @smoke @critical" classname="ui/checkout.spec.ts" time="0.656">
+</testcase>
+<testcase name="CHECK-02 missing required shipping fields prevent checkout @regression" classname="ui/checkout.spec.ts" time="0.677">
+</testcase>
+</testsuite>
+<testsuite name="ui/mobile.spec.ts" timestamp="2026-12-18T03:49:38.214Z" hostname="chromium" tests="1" failures="0" skipped="0" time="0.406" errors="0">
+<testcase name="RESP-01 catalogue and cart remain usable without horizontal overflow @regression @responsive" classname="ui/mobile.spec.ts" time="0.406">
+</testcase>
+</testsuite>
+<testsuite name="ui/accessibility.spec.ts" timestamp="2026-12-18T03:49:38.214Z" hostname="firefox" tests="2" failures="0" skipped="0" time="7.417" errors="0">
+<testcase name="A11Y-01 sign-in passes automated WCAG A/AA rules @regression @a11y" classname="ui/accessibility.spec.ts" time="2.587">
+</testcase>
+<testcase name="A11Y-02 catalogue, cart and checkout pass automated WCAG A/AA rules @regression @a11y" classname="ui/accessibility.spec.ts" time="4.83">
+</testcase>
+</testsuite>
+<testsuite name="ui/auth.spec.ts" timestamp="2026-12-18T03:49:38.214Z" hostname="firefox" tests="3" failures="0" skipped="0" time="5.19" errors="0">
+<testcase name="AUTH-01 valid credentials open the catalogue @smoke @critical" classname="ui/auth.spec.ts" time="2.105">
+</testcase>
+<testcase name="AUTH-02 invalid credentials show an error without authenticating @regression" classname="ui/auth.spec.ts" time="2.124">
+</testcase>
+<testcase name="AUTH-03 signing out invalidates the session @smoke @critical" classname="ui/auth.spec.ts" time="0.961">
+</testcase>
+</testsuite>
+<testsuite name="ui/cart.spec.ts" timestamp="2026-12-18T03:49:38.214Z" hostname="firefox" tests="5" failures="0" skipped="0" time="4.886" errors="0">
+<testcase name="CART-01 stock status prevents adding unavailable product @smoke" classname="ui/cart.spec.ts" time="0.712">
+</testcase>
+<testcase name="CART-02 cart quantity changes recompute prices and removal empties cart @regression" classname="ui/cart.spec.ts" time="1.115">
+</testcase>
+<testcase name="CART-03 valid promotion recalculates total at free-shipping boundary @smoke @critical" classname="ui/cart.spec.ts" time="1.021">
+</testcase>
+<testcase name="CART-04 invalid promotion leaves totals unchanged @regression" classname="ui/cart.spec.ts" time="0.867">
+</testcase>
+<testcase name="CART-05 cart survives a page reload in the same session @regression" classname="ui/cart.spec.ts" time="1.171">
+</testcase>
+</testsuite>
+<testsuite name="ui/checkout.spec.ts" timestamp="2026-12-18T03:49:38.214Z" hostname="firefox" tests="2" failures="0" skipped="0" time="2.906" errors="0">
+<testcase name="CHECK-01 checkout confirms order and persists authoritative totals @smoke @critical" classname="ui/checkout.spec.ts" time="1.485">
+</testcase>
+<testcase name="CHECK-02 missing required shipping fields prevent checkout @regression" classname="ui/checkout.spec.ts" time="1.421">
+</testcase>
+</testsuite>
+<testsuite name="ui/mobile.spec.ts" timestamp="2026-12-18T03:49:38.214Z" hostname="firefox" tests="1" failures="0" skipped="0" time="0.748" errors="0">
+<testcase name="RESP-01 catalogue and cart remain usable without horizontal overflow @regression @responsive" classname="ui/mobile.spec.ts" time="0.748">
+</testcase>
+</testsuite>
+<testsuite name="ui/mobile.spec.ts" timestamp="2026-12-18T03:49:38.214Z" hostname="mobile" tests="1" failures="0" skipped="0" time="0.961" errors="0">
+<testcase name="RESP-01 catalogue and cart remain usable without horizontal overflow @regression @responsive" classname="ui/mobile.spec.ts" time="0.961">
+</testcase>
+</testsuite>
+</testsuites>

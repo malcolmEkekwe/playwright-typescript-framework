@@ -1,0 +1,38 @@
+{
+  "name": "northstar-commerce-quality",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Risk-based Playwright quality engineering portfolio by Malcolm Ekekwe",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node app/server.ts",
+    "test": "playwright test",
+    "test:api": "playwright test --project=api",
+    "test:ui": "playwright test --project=chromium",
+    "test:smoke": "playwright test --project=api --project=chromium --grep @smoke",
+    "test:cross-browser": "playwright test --project=chromium --project=firefox --project=webkit",
+    "test:repeat": "playwright test --project=api --project=chromium --repeat-each=3",
+    "report": "playwright show-report",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "check": "npm run typecheck && npm run lint && npm run format:check",
+    "verify:defect": "node scripts/verify-defect.mjs",
+    "evidence": "node scripts/summarize.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.10.2",
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.66.1",
+    "@types/node": "24.10.1",
+    "eslint": "10.17.0",
+    "prettier": "3.6.2",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.76.0",
+    "zod": "4.1.12"
+  }
+}
