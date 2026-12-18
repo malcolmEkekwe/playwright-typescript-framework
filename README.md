@@ -2,7 +2,7 @@
 
 **Malcolm Ekekwe · QA Automation Engineering portfolio**
 
-A reproducible, risk-based test automation project for a controlled e-commerce service. It demonstrates how to make a release decision using trustworthy evidence — not just how to automate browser clicks.
+A reproducible, risk-based test automation project for a controlled e-commerce service. It demonstrates how to make a release decision using trustworthy evidence.
 
 **TypeScript · Playwright · API contracts · Accessibility · CI/CD**
 
